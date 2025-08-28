@@ -1,0 +1,159 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 220 13% 7%;
+    --foreground: 220 9% 92%;
+
+    --card: 220 13% 8%;
+    --card-foreground: 220 9% 92%;
+
+    --popover: 220 13% 8%;
+    --popover-foreground: 220 9% 92%;
+
+    --primary: 142 76% 36%;
+    --primary-foreground: 220 13% 7%;
+
+    --secondary: 220 13% 12%;
+    --secondary-foreground: 220 9% 85%;
+
+    --muted: 220 13% 10%;
+    --muted-foreground: 220 9% 60%;
+
+    --accent: 142 76% 36%;
+    --accent-foreground: 220 13% 7%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 220 9% 92%;
+
+    --warning: 38 92% 50%;
+    --warning-foreground: 220 13% 7%;
+
+    --info: 217 91% 60%;
+    --info-foreground: 220 13% 7%;
+
+    --success: 142 76% 36%;
+    --success-foreground: 220 13% 7%;
+
+    --border: 220 13% 14%;
+    --input: 220 13% 12%;
+    --ring: 142 76% 36%;
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 220 13% 5%;
+    --foreground: 220 9% 96%;
+
+    --card: 220 13% 6%;
+    --card-foreground: 220 9% 96%;
+
+    --popover: 220 13% 6%;
+    --popover-foreground: 220 9% 96%;
+
+    --primary: 142 76% 36%;
+    --primary-foreground: 220 13% 5%;
+
+    --secondary: 220 13% 10%;
+    --secondary-foreground: 220 9% 90%;
+
+    --muted: 220 13% 8%;
+    --muted-foreground: 220 9% 65%;
+
+    --accent: 142 76% 36%;
+    --accent-foreground: 220 13% 5%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 220 9% 96%;
+
+    --warning: 38 92% 50%;
+    --warning-foreground: 220 13% 5%;
+
+    --info: 217 91% 60%;
+    --info-foreground: 220 13% 5%;
+
+    --success: 142 76% 36%;
+    --success-foreground: 220 13% 5%;
+
+    --border: 220 13% 12%;
+    --input: 220 13% 10%;
+    --ring: 142 76% 36%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-mono;
+  }
+
+  .gradient-primary {
+    background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--success)));
+  }
+
+  .gradient-warning {
+    background: linear-gradient(135deg, hsl(var(--warning)), hsl(var(--destructive)));
+  }
+
+  .shadow-glow {
+    box-shadow: 0 0 20px hsl(var(--primary) / 0.3);
+  }
+
+  .transition-smooth {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .panel-border {
+    border-right: 1px solid hsl(var(--border));
+  }
+
+  .status-indicator {
+    @apply inline-flex items-center gap-1 px-2 py-1 rounded-full text-xs font-medium;
+  }
+
+  .status-synced {
+    @apply bg-success/10 text-success border border-success/20;
+  }
+
+  .status-pending {
+    @apply bg-warning/10 text-warning border border-warning/20;
+  }
+
+  .status-error {
+    @apply bg-destructive/10 text-destructive border border-destructive/20;
+  }
+}
