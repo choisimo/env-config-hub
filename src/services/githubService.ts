@@ -1,4 +1,4 @@
-import { supabase } from '@/integrations/supabase/client';
+import { supabase } from '@/services/supabase';
 import { GitHubIntegration, ManifestConfig, FileConfig, ManifestProject } from '@/types/github';
 
 export class GitHubService {
